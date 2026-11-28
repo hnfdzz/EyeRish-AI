@@ -32,3 +32,11 @@ RoboFlow-AI/
     │   ├── services/     API client and demo fallback handler
     │   └── utils/        Client side retinal fundus image validator
     └── package.json
+
+    git clone [https://github.com/hnfdzz/RoboFlow-AI.git](https://github.com/hnfdzz/RoboFlow-AI.git)
+cd RoboFlow-AI/frontend
+
+npm install
+
+npm run dev
+
