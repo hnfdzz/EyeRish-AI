@@ -20,7 +20,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             <Eye className="h-4 w-4" />
           </div>
           <span className="font-serif-editorial text-xl tracking-tight text-[#0f2924]">
-            RoboFlow
+            Eyerish
           </span>
         </button>
 

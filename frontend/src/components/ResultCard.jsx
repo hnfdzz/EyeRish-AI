@@ -48,7 +48,7 @@ export default function ResultCard({ result, onReset }) {
               Confidence Across All Five Grades
             </h4>
             <span className="text-[11px] text-teal-900/50">
-              Model: {result.model_version || 'roboflow-dr-v1'}
+              Model: {result.model_version || 'Eyerish-dr-v1'}
             </span>
           </div>
 
@@ -103,7 +103,7 @@ export default function ResultCard({ result, onReset }) {
           <div className="mt-6 rounded-xl bg-amber-50/90 border border-amber-200/80 p-3.5 flex items-start gap-2.5">
             <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
             <p className="text-[11px] leading-relaxed text-amber-950/85">
-              <strong>Not a medical diagnosis:</strong> RoboFlow is an academic prototype for educational demonstration only. Always consult a qualified eye-care professional for clinical evaluation.
+              <strong>Not a medical diagnosis:</strong> Eyerish is an academic prototype for educational demonstration only. Always consult a qualified eye-care professional for clinical evaluation.
             </p>
           </div>
         </div>

@@ -206,7 +206,7 @@ export default function HomePage({ onStartScan, introFinished = true }) {
           />
           <SplitWords
             as="p"
-            text="RoboFlow outputs a probability distribution across every severity level rather than hiding uncertainty behind a single label."
+            text="Eyerish outputs a probability distribution across every severity level rather than hiding uncertainty behind a single label."
             stagger={0.025}
             delay={0.1}
             className="mt-3 text-sm text-teal-950/70"

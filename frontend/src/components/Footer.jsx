@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="mt-20 border-t border-teal-900/10 py-8 px-6 text-center">
       <SplitWords
         as="p"
-        text="RoboFlow — President University"
+        text="Eyerish - President University"
         stagger={0.06}
         className="font-serif-editorial text-lg text-[#0f2924]"
       />

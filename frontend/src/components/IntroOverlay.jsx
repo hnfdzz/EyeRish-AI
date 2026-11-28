@@ -214,7 +214,7 @@ export default function IntroOverlay({ onFinish }) {
         </h1>
 
         <p className="intro-sub mt-5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-teal-800/75">
-          ROBOFLOW • RETINAL SCREENING AI
+          Eyerish • RETINAL SCREENING AI
         </p>
       </div>
 

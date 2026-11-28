@@ -72,7 +72,7 @@ export async function analyzeFundusImage(file) {
 
     return {
       ...mockTemplates[seed],
-      model_version: 'roboflow-dr-v1 (demo-mode)',
+      model_version: 'Eyerish-dr-v1 (demo-mode)',
     };
   }
 
