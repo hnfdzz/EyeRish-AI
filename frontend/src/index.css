@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #f0f9f6 0%, #e4f4ef 45%, #f7fbfa 100%);
+    color: #0f2924;
+    min-height: 100vh;
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', serif;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-iris-spin {
+  animation: slowSpin 45s linear infinite;
+}
