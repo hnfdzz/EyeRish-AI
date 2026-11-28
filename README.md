@@ -8,16 +8,16 @@ RoboFlow AI evaluates retinal fundus photographs and outputs a transparent proba
 
 ## Key Features
 
-* **Five Grade Severity Classification:** Predicts clinical severity levels (No DR, Mild, Moderate, Severe, and Proliferative DR) alongside per class confidence scores.
-* **Retinal Fundus Validation:** Built in client side canvas verification checks spectral color characteristics and circular vignette borders to reject non retinal images before inference.
-* **Interactive Editorial Interface:** Fluid scroll driven animations built with GSAP and ScrollTrigger across all views, paired with a custom SVG retinal iris visualization.
-* **Transparent Next Steps:** Provides clear educational guidance and clinical disclaimers tailored to each predicted severity level.
+- **Five Grade Severity Classification:** Predicts clinical severity levels (No DR, Mild, Moderate, Severe, and Proliferative DR) alongside per class confidence scores.
+- **Retinal Fundus Validation:** Built in client side canvas verification checks spectral color characteristics and circular vignette borders to reject non retinal images before inference.
+- **Interactive Editorial Interface:** Fluid scroll driven animations built with GSAP and ScrollTrigger across all views, paired with a custom SVG retinal iris visualization.
+- **Transparent Next Steps:** Provides clear educational guidance and clinical disclaimers tailored to each predicted severity level.
 
 ## Technology Stack
 
-* **Frontend:** React, Vite, Tailwind CSS v4, GSAP (ScrollTrigger), Lucide Icons
-* **Backend:** FastAPI, TensorFlow, Keras (EfficientNetB0 architecture)
-* **Dataset:** APTOS 2019 Blindness Detection (3,662 clinician graded retinal fundus images)
+- **Frontend:** React, Vite, Tailwind CSS v4, GSAP (ScrollTrigger), Lucide Icons
+- **Backend:** FastAPI, TensorFlow, Keras (EfficientNetB0 architecture)
+- **Dataset:** APTOS 2019 Blindness Detection (3,662 clinician graded retinal fundus images)
 
 ## Project Structure
 
@@ -33,10 +33,11 @@ RoboFlow-AI/
     │   └── utils/        Client side retinal fundus image validator
     └── package.json
 
-    git clone [https://github.com/hnfdzz/RoboFlow-AI.git](https://github.com/hnfdzz/RoboFlow-AI.git)
+1. Clone the repository: git clone https://github.com/hnfdzz/RoboFlow-AI.git
 cd RoboFlow-AI/frontend
+2. Install Depedencies: npm install
+3. Start the development server: npm run dev
+4. Open the local URL displayed in your terminal (typically http://localhost:5173) in your browser.
 
-npm install
 
-npm run dev
 
