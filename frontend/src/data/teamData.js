@@ -15,7 +15,7 @@ export const TEAM_MEMBERS = [
     name: 'Arnold Pedro Aloysius',
     nim: '001202500041',
     role: 'Model Training & Architecture',
-    linkedin: '#',
+    linkedin: 'www.linkedin.com/in/arnold-pedro-3a9810380',
   },
   {
     name: 'M. Fariel Abda',
