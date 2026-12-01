@@ -4,7 +4,7 @@ An automated retinal fundus screening web application designed to assist in grad
 
 ## Overview
 
-RoboFlow AI evaluates retinal fundus photographs and outputs a transparent probability distribution across every severity grade from Grade 0 (No Diabetic Retinopathy) to Grade 4 (Proliferative Diabetic Retinopathy). Developed as an Artificial Intelligence final project at President University, the platform pairs an EfficientNetB0 computer vision pipeline with an editorial web interface.
+EyeRish AI evaluates retinal fundus photographs and outputs a transparent probability distribution across every severity grade from Grade 0 (No Diabetic Retinopathy) to Grade 4 (Proliferative Diabetic Retinopathy). Developed as an Artificial Intelligence final project at President University, the platform pairs an EfficientNetB0 computer vision pipeline with an editorial web interface.
 
 ## Key Features
 
@@ -22,7 +22,7 @@ RoboFlow AI evaluates retinal fundus photographs and outputs a transparent proba
 ## Project Structure
 
 ```text
-RoboFlow-AI/
+EyeRish-AI/
 ├── backend/              FastAPI inference server and model weights
 └── frontend/             React and Vite web application
     ├── src/
@@ -34,7 +34,7 @@ RoboFlow-AI/
     └── package.json
 
 1. Clone the repository: git clone https://github.com/hnfdzz/RoboFlow-AI.git
-cd RoboFlow-AI/frontend
+cd EyeRish-AI/frontend
 2. Install Depedencies: npm install
 3. Start the development server: npm run dev
 4. Open the local URL displayed in your terminal (typically http://localhost:5173) in your browser.
