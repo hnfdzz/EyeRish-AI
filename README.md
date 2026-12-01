@@ -1,4 +1,4 @@
-# RoboFlow AI
+# EyeRish-AI
 
 An automated retinal fundus screening web application designed to assist in grading Diabetic Retinopathy severity across five clinical stages using deep learning.
 
