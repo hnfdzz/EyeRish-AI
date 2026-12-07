@@ -1,6 +1,7 @@
 import gc
 import io
 import os
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -51,10 +52,15 @@ app.add_middleware(
 
 model: Optional[tf.keras.Model] = None
 model_load_error: Optional[str] = None
+is_loading_model: bool = False
 
 
 def load_model() -> None:
-    global model, model_load_error
+    global model, model_load_error, is_loading_model
+    if is_loading_model or model is not None:
+        return
+    is_loading_model = True
+
     if not MODEL_PATH.is_file():
         model = None
         model_load_error = (
@@ -62,21 +68,27 @@ def load_model() -> None:
             "Place eyerish_efficientnetb0.keras in backend/model/."
         )
         print(f"[Eyerish] {model_load_error}")
+        is_loading_model = False
         return
 
     try:
-        model = tf.keras.models.load_model(MODEL_PATH, compile=False)
+        print(f"[Eyerish] Loading model in background: {MODEL_PATH}")
+        loaded = tf.keras.models.load_model(MODEL_PATH, compile=False)
+        model = loaded
         model_load_error = None
-        print(f"[Eyerish] Model loaded: {MODEL_PATH}")
+        print(f"[Eyerish] Model loaded successfully: {MODEL_PATH}")
     except Exception as exc:
         model = None
         model_load_error = f"Failed to load model: {type(exc).__name__}: {exc}"
         print(f"[Eyerish] {model_load_error}")
+    finally:
+        is_loading_model = False
+        gc.collect()
 
 
 @app.on_event("startup")
 def startup_event() -> None:
-    load_model()
+    threading.Thread(target=load_model, daemon=True).start()
 
 
 def preprocess_image(image_bytes: bytes) -> np.ndarray:
@@ -131,6 +143,7 @@ def health_check():
     return {
         "status": "ok",
         "model_loaded": model is not None,
+        "is_loading_model": is_loading_model,
         "model_version": MODEL_VERSION,
         "model_path": str(MODEL_PATH),
         "model_error": model_load_error,
@@ -140,12 +153,11 @@ def health_check():
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
     if model is None:
+        if not is_loading_model:
+            threading.Thread(target=load_model, daemon=True).start()
         raise HTTPException(
             status_code=503,
-            detail=(
-                "AI model is not loaded. Check GET / and place the trained model at "
-                f"{MODEL_PATH}. Details: {model_load_error or 'unknown error'}"
-            ),
+            detail="AI model is still warming up in background. Please try again in 15 seconds.",
         )
 
     if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
