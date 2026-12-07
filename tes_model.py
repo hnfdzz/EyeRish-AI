@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import tensorflow as tf
 
-model = tf.keras.models.load_model("eyerish_efficientnetb0.keras")
+model = tf.keras.models.load_model("backend/model/eyerish_efficientnetb0.keras")
 
 LABELS = {
     0: "No DR (Mata Sehat)",

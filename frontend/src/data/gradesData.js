@@ -90,7 +90,7 @@ export const DR_GRADES = [
     screeningInterval: 'Urgent specialist visit within 2 to 4 weeks.',
     sourceStandard: 'International Clinical Diabetic Retinopathy (ICDR) Scale — Level 3 / ETDRS 4-2-1 Rule',
     nextSteps: [
-      'Schedule an appointment with a retina specialist within 2–4 weeksdo not wait for your vision to blur.',
+      'Schedule an appointment with a retina specialist within 2–4 weeks do not wait for your vision to blur.',
       'Discuss preventive laser treatment or eye injections with your specialist to stop fragile new vessels from forming.',
       'Avoid heavy straining or high-impact activities until a retina doctor confirms your blood vessels are stable.',
     ],
