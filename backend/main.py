@@ -5,6 +5,10 @@ import threading
 from pathlib import Path
 from typing import Optional
 
+# Wajib diletakkan SEBELUM import tensorflow agar tidak memakan ratusan MB RAM ekstra
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+
 import cv2
 import numpy as np
 import tensorflow as tf
@@ -12,6 +16,9 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, UnidentifiedImageError
+
+tf.config.threading.set_intra_op_parallelism_threads(1)
+tf.config.threading.set_inter_op_parallelism_threads(1)
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -53,6 +60,7 @@ app.add_middleware(
 model: Optional[tf.keras.Model] = None
 model_load_error: Optional[str] = None
 is_loading_model: bool = False
+inference_lock = threading.Lock()
 
 
 def load_model() -> None:
@@ -117,6 +125,9 @@ def preprocess_image(image_bytes: bytes) -> np.ndarray:
     img = cv2.addWeighted(img, 4, blurred, -4, 128)
     img = img.astype(np.float32)
 
+    del gray_img, mask, blurred
+    gc.collect()
+
     return np.expand_dims(img, axis=0)
 
 
@@ -170,23 +181,31 @@ async def predict(file: UploadFile = File(...)):
     if not image_bytes:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
+    input_tensor = None
+    raw_prediction = None
+
     try:
         input_tensor = preprocess_image(image_bytes)
+        del image_bytes
+        gc.collect()
+
+        with inference_lock:
+            raw_prediction = model(input_tensor, training=False).numpy()
+        probabilities = get_probabilities(raw_prediction)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
-
-    try:
-        raw_prediction = model(input_tensor, training=False).numpy()
-        probabilities = get_probabilities(raw_prediction)
     except Exception as exc:
         raise HTTPException(
             status_code=500,
             detail=f"Model inference failed: {type(exc).__name__}: {exc}",
         ) from exc
     finally:
-        del input_tensor
+        if input_tensor is not None:
+            del input_tensor
+        if raw_prediction is not None:
+            del raw_prediction
         gc.collect()
 
     predicted_grade = int(np.argmax(probabilities))
