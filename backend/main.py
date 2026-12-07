@@ -1,3 +1,4 @@
+import gc
 import io
 import os
 from pathlib import Path
@@ -40,7 +41,9 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://eyerish-ai.vercel.app",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -163,13 +166,16 @@ async def predict(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
     try:
-        raw_prediction = model.predict(input_tensor, verbose=0)
+        raw_prediction = model(input_tensor, training=False).numpy()
         probabilities = get_probabilities(raw_prediction)
     except Exception as exc:
         raise HTTPException(
             status_code=500,
             detail=f"Model inference failed: {type(exc).__name__}: {exc}",
         ) from exc
+    finally:
+        del input_tensor
+        gc.collect()
 
     predicted_grade = int(np.argmax(probabilities))
     confidence = float(probabilities[predicted_grade])
